@@ -1,0 +1,30 @@
+Merged hourly sensor readings onto portable table by exact (experiment, date, hour) match: 1020 of 1092 rows matched a CO2 reading.
+Physically impossible values enforced (pH in [0,14], EC/TDS >= 0): 0 values removed.
+Found 30 rows where TDS=0.000 while pH/EC/water_temp were all missing on the same row -- a second missing-value placeholder convention in the raw sheet (literal 0 instead of '-'). Corrected to NaN.
+
+Flagged 2 statistically unusual rows (pH outside 4-9, EC > 5, or TDS > 3) with an 'is_flagged_outlier' column. These are NOT deleted or corrected, since the project scope includes anomaly detection -- silently removing them would strip out exactly the signal the model is meant to learn to recognise.
+
+Flagged rows:
+ experiment       date time_block  replicate treatment  pH    EC    TDS  water_temp
+          2 2024-05-10      14:00          1        T2 6.6 26.70 13.350        20.6
+          3 2024-06-12      10:00          1        T2 2.0  2.91  1.455        22.6
+
+One row (experiment 2, 2024-05-10) has EC=26.7 and TDS=13.35 -- both almost exactly 10x the values expected from the surrounding readings, suggesting a decimal-point entry error (e.g. 2.67 -> 26.7). A suggested corrected value (divided by 10) is stored in EC_suggested_correction / TDS_suggested_correction, but the original is left untouched -- decide with your supervisor whether to apply the correction or keep it flagged as a genuine anomaly.
+
+10 of 91 (experiment, date) blocks have no portable water-quality readings at all -- genuine data-collection gaps in the source (e.g. late-stage/harvest days), left as NaN rather than interpolated or fabricated:
+  Experiment 1, 2024-03-23
+  Experiment 1, 2024-03-31
+  Experiment 1, 2024-04-05
+  Experiment 1, 2024-04-06
+  Experiment 1, 2024-04-07
+  Experiment 1, 2024-04-08
+  Experiment 3, 2024-05-19
+  Experiment 3, 2024-05-20
+  Experiment 3, 2024-06-15
+  Experiment 3, 2024-06-19
+
+Overall missing-value % per metric (after cleaning, before any modelling imputation):
+  pH: 21.3%
+  EC: 20.9%
+  TDS: 22.0%
+  water_temp: 21.2%
