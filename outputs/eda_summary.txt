@@ -1,0 +1,37 @@
+SUMMARY STATISTICS
+                    count    mean    std     min     25%     50%     75%     max  missing_pct
+pH                  859.0    6.48   0.64    2.00    6.00    6.40    7.00    8.00        21.34
+EC                  864.0    2.13   0.95    0.92    1.78    1.95    2.30   26.70        20.88
+TDS                 852.0    1.07   0.48    0.46    0.89    0.98    1.15   13.35        21.98
+water_temp          860.0   23.32   2.69   13.50   21.50   23.20   25.00   33.00        21.25
+rh_percent_sensor  1020.0   54.26   4.91   37.73   51.07   53.95   57.39   66.53         6.59
+air_temp           1020.0   26.12   2.84   18.96   24.31   25.63   27.40   44.49         6.59
+CO2_ppm            1020.0  436.11  17.02  403.97  425.01  436.91  446.11  493.81         6.59
+
+NOTABLE CORRELATIONS (|r| >= 0.3)
+  EC vs TDS: r = 1.00
+  rh_percent_sensor vs CO2_ppm: r = 0.51
+  water_temp vs rh_percent_sensor: r = -0.42
+  air_temp vs CO2_ppm: r = 0.35
+  water_temp vs air_temp: r = 0.35
+  pH vs rh_percent_sensor: r = 0.32
+  pH vs air_temp: r = 0.31
+
+TREATMENT COMPARISON (T1 vs T2 medians)
+  pH: T1 median = 6.40, T2 median = 6.50
+  EC: T1 median = 1.90, T2 median = 2.10
+  TDS: T1 median = 0.95, T2 median = 1.06
+  water_temp: T1 median = 23.10, T2 median = 23.20
+
+AVERAGE WITHIN-GROUP REPLICATE STANDARD DEVIATION
+pH            0.137
+EC            0.177
+TDS           0.089
+water_temp    0.635
+(small values here indicate replicates agree closely -- averaging would lose little; larger values indicate real replicate-to-replicate variation worth preserving as separate rows)
+
+MORNING (10:00) vs AFTERNOON (14:00) MEDIANS
+  pH: 10:00 = 6.40, 14:00 = 6.50
+  EC: 10:00 = 1.96, 14:00 = 1.95
+  TDS: 10:00 = 0.98, 14:00 = 0.98
+  water_temp: 10:00 = 22.30, 14:00 = 24.20
